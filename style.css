@@ -1,0 +1,618 @@
+/* Базові налаштування */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f4f4;
+  font-family: 'Source Sans Pro', sans-serif;
+  color: #3b3b3b;
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4, .logo-text, .post-meta time, .author-name, .btn {
+  font-family: 'Raleway', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Макет CSS Grid */
+.layout {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "header header"
+    "left main";
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px 40px;
+}
+
+/* Одноколонковий макет для сторінки статті та розділів меню */
+.layout-single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "main";
+  max-width: 1100px;
+}
+
+/* Шапка (Header) */
+.layout-header {
+  grid-area: header;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  height: 60px;
+  border-bottom: 1px solid #e5e5e5;
+  margin: 0 -40px 0;
+  padding: 0 40px;
+}
+
+.layout-header .logo-text {
+  font-weight: 700;
+  font-size: 0.9em;
+  padding-right: 20px;
+  border-right: 1px solid #e5e5e5;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.layout-header nav {
+  display: flex;
+  height: 100%;
+}
+
+.layout-header nav a {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #e5e5e5;
+  color: #888888;
+  transition: color 0.2s;
+}
+
+.layout-header nav a:hover {
+  color: #2ebaae;
+}
+
+.header-icons {
+  margin-left: auto;
+  display: flex;
+  height: 100%;
+}
+
+.header-icons a {
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid #e5e5e5;
+}
+
+/* Ліва колонка (Сайдбар) */
+.layout-left {
+  grid-area: left;
+}
+
+.sidebar-header {
+  margin-bottom: 30px;
+}
+
+.site-logo {
+  width: 80px;
+  height: auto;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.sidebar-header h1 {
+  font-size: 1.5em;
+  margin: 20px 0 10px;
+}
+
+.subtitle {
+  font-size: 0.8em;
+  color: #888888;
+  letter-spacing: 0.1em;
+}
+
+/* Блоки віджетів та інформерів у сайдбарі */
+.widget-box {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.widget-title {
+  font-size: 0.85em;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e5e5;
+  color: #3b3b3b;
+}
+
+.widget-desc {
+  font-size: 0.85em;
+  color: #666666;
+  margin: 0 0 10px;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dcdcdc;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 0.95em;
+  color: #3b3b3b;
+  background: #fafafa;
+  cursor: pointer;
+}
+
+.custom-input:focus {
+  outline: none;
+  border-color: #2ebaae;
+}
+
+.date-result {
+  font-size: 0.85em;
+  color: #2ebaae;
+  margin: 10px 0 0;
+}
+
+/* Інформер: Годинник */
+.informer-clock {
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #2ebaae;
+  letter-spacing: 0.08em;
+}
+
+.informer-subtext {
+  font-size: 0.85em;
+  color: #777777;
+  margin-top: 4px;
+}
+
+/* Інформер: Погода у Львові */
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.weather-icon {
+  font-size: 1.8em;
+}
+
+.weather-temp {
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.6em;
+  font-weight: 700;
+  color: #3b3b3b;
+}
+
+.weather-desc {
+  font-size: 0.85em;
+  color: #666666;
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82em;
+  color: #777777;
+  border-top: 1px dashed #e5e5e5;
+  padding-top: 8px;
+}
+
+/* Інформер: Курс валют */
+.currency-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88em;
+}
+
+.currency-table th,
+.currency-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.currency-table th {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.78em;
+  color: #888888;
+}
+
+/* Міні-пости у сайдбарі */
+.mini-posts {
+  margin-bottom: 30px;
+}
+
+.mini-post {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  margin-bottom: 20px;
+}
+
+.mini-post img {
+  width: 100%;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.mini-post-info {
+  padding: 15px;
+}
+
+.mini-post-info h4 {
+  margin: 0 0 5px;
+  font-size: 0.8em;
+}
+
+.mini-post-info time {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.7em;
+  color: #aaaaaa;
+}
+
+/* Блок About та Кнопки */
+.about h2 {
+  font-size: 0.9em;
+  margin-bottom: 15px;
+}
+
+.about p {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid #e5e5e5;
+  padding: 14px 28px;
+  font-size: 0.8em;
+  font-weight: 700;
+  background: #ffffff;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  border-color: #2ebaae;
+  color: #2ebaae;
+}
+
+/* Кнопки соціальних мереж */
+.sidebar-footer {
+  margin-top: 35px;
+  border-top: 1px solid #e5e5e5;
+  padding-top: 20px;
+}
+
+.social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+  color: #555555;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.75em;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.social-btn.fb:hover { background: #1877f2; color: #fff; border-color: #1877f2; }
+.social-btn.tw:hover { background: #1da1f2; color: #fff; border-color: #1da1f2; }
+.social-btn.ig:hover { background: #e1306c; color: #fff; border-color: #e1306c; }
+.social-btn.pi:hover { background: #bd081c; color: #fff; border-color: #bd081c; }
+
+.share-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 15px 20px;
+  background: #f9f9f9;
+  border: 1px solid #e5e5e5;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.copyright {
+  font-size: 0.7em;
+  color: #aaaaaa;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Основний контент (Статті) */
+.layout-main {
+  grid-area: main;
+}
+
+.post {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  margin-bottom: 40px;
+  padding: 40px;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.post-title h2 {
+  font-size: 1.5em;
+  margin: 0 0 10px;
+}
+
+.post-title p {
+  font-size: 0.8em;
+  color: #aaaaaa;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  border-left: 1px solid #e5e5e5;
+  padding-left: 20px;
+  text-align: right;
+}
+
+.post-meta time {
+  font-size: 0.7em;
+  margin-right: 20px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+}
+
+.author-name {
+  font-size: 0.7em;
+  margin-right: 15px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.image-featured {
+  margin: 0 -40px 30px;
+  display: block;
+}
+
+.image-featured img {
+  width: 100%;
+}
+
+.section-heading {
+  font-size: 1.05em;
+  margin: 35px 0 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e5e5;
+  color: #3b3b3b;
+}
+
+.gallery-wrapper {
+  margin: 20px 0 30px;
+  border: 1px solid #e5e5e5;
+  padding: 10px;
+  background: #fafafa;
+}
+
+.post-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.post-stats {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.8em;
+  color: #aaaaaa;
+}
+
+/* Таблиця на сторінці Напрямки */
+.travel-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 0.95em;
+}
+
+.travel-table th,
+.travel-table td {
+  border: 1px solid #e5e5e5;
+  padding: 14px 18px;
+  text-align: left;
+}
+
+.travel-table th {
+  background-color: #f9f9f9;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.8em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3b3b3b;
+}
+
+/* Кастомізація стилів jQuery UI під дизайн сайту */
+.ui-widget {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 1em;
+}
+
+.custom-accordion .ui-accordion-header {
+  background: #f9f9f9;
+  border: 1px solid #e5e5e5;
+  color: #3b3b3b;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 14px 18px;
+  margin-top: 8px;
+}
+
+.custom-accordion .ui-accordion-header-active {
+  background: #2ebaae;
+  border-color: #2ebaae;
+  color: #ffffff;
+}
+
+.custom-accordion .ui-accordion-content {
+  border: 1px solid #e5e5e5;
+  border-top: none;
+  padding: 20px;
+  color: #3b3b3b;
+}
+
+.custom-tabs.ui-tabs {
+  border: 1px solid #e5e5e5;
+  padding: 0;
+  background: #ffffff;
+}
+
+.custom-tabs .ui-tabs-nav {
+  background: #f9f9f9;
+  border: none;
+  border-bottom: 1px solid #e5e5e5;
+  border-radius: 0;
+  padding: 8px 8px 0;
+}
+
+.custom-tabs .ui-tabs-nav li {
+  border-radius: 0;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+}
+
+.custom-tabs .ui-tabs-nav li.ui-tabs-active {
+  background: #2ebaae;
+  border-color: #2ebaae;
+}
+
+.custom-tabs .ui-tabs-nav li.ui-tabs-active a {
+  color: #ffffff;
+}
+
+.custom-tabs .ui-tabs-nav li a {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 10px 16px;
+}
+
+.budget-box {
+  background: #f9f9f9;
+  border: 1px solid #e5e5e5;
+  padding: 20px 25px;
+  margin-bottom: 30px;
+}
+
+.highlight-value {
+  color: #2ebaae;
+  font-size: 1.2em;
+}
+
+#budget-slider {
+  margin: 18px 0;
+  height: 10px;
+}
+
+#budget-slider .ui-slider-range {
+  background: #2ebaae;
+}
+
+#budget-slider .ui-slider-handle {
+  border-color: #2ebaae;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.budget-hint {
+  font-size: 0.92em;
+  color: #555555;
+  margin: 0;
+}
+
+/* Адаптивність */
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "main"
+      "left";
+    padding: 0 20px 20px;
+  }
+
+  .layout-header {
+    margin: 0 -20px 20px;
+    padding: 0 20px;
+  }
+
+  .layout-header nav {
+    display: none;
+  }
+
+  .post-header {
+    flex-direction: column;
+  }
+
+  .post-meta {
+    border-left: none;
+    padding-left: 0;
+    margin-top: 20px;
+    text-align: left;
+    justify-content: space-between;
+  }
+}

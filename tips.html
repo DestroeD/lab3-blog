@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поради мандрівникам - Світ Навколо</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;700&family=Raleway:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Підключення jQuery та jQuery UI -->
+  <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+</head>
+<body>
+  <div class="layout layout-single">
+    <header class="layout-header">
+      <a href="index.html" class="logo-text">СВІТ НАВКОЛО</a>
+      <nav aria-label="Головне меню">
+        <a href="index.html">ГОЛОВНА</a>
+        <a href="destinations.html">НАПРЯМКИ</a>
+        <a href="tips.html">ПОРАДИ</a>
+        <a href="iceland.html">ІСЛАНДІЯ</a>
+        <a href="index.html#about">ПРО АВТОРА</a>
+      </nav>
+      <div class="header-icons">
+        <a href="destinations.html">📷</a>
+        <a href="tips.html">☰</a>
+      </div>
+    </header>
+
+    <main class="layout-main">
+      <article class="post">
+        <header class="post-header">
+          <div class="post-title">
+            <h2>КОРИСНІ ПОРАДИ ДЛЯ САМОСТІЙНИХ МАНДРІВНИКІВ</h2>
+            <p>ЯК ПЛАНУВАТИ ПОЇЗДКИ ДЕШЕВШЕ, ЛЕГШЕ ТА БЕЗ СТРЕСУ</p>
+          </div>
+          <div class="post-meta">
+            <time>ЛАЙФХАКИ БЛОГУ</time>
+          </div>
+        </header>
+
+        <!-- Елемент jQuery UI: Slider (Вибір бюджету повзунком) -->
+        <section class="budget-box">
+          <h3 class="section-heading">ПІДБІР НАПРЯМКУ ЗА БЮДЖЕТОМ (JQUERY UI SLIDER)</h3>
+          <p>Перетягніть повзунок, щоб вказати ваш орієнтовний бюджет на поїздку: <strong id="budget-amount" class="highlight-value">€750</strong></p>
+          <div id="budget-slider"></div>
+          <p id="budget-recommendation" class="budget-hint">Рекомендація: Португалія (Лісабон + Порту на 6 днів) або вікенд у Відні.</p>
+        </section>
+
+        <!-- Елемент jQuery UI: Accordion (Розгортані блоки порад) -->
+        <h3 class="section-heading">БАЗА ЗНАНЬ МАНДРІВНИКА (НАТИСНІТЬ НА РОЗДІЛ)</h3>
+        <div id="tips-accordion" class="custom-accordion">
+          <h3>1. Подорожуйте лише з ручною поклажею</h3>
+          <div>
+            <p>Для поїздок на 4–7 днів рюкзака об'ємом 35–40 літрів цілком достатньо. Ви не лише заощадите на доплаті за багаж у лоукостерах (від €40 до €80 в обидва боки), а й не витрачатимете час на очікування валізи в аеропорту та уникнете ризику її втрати при пересадках.</p>
+          </div>
+
+          <h3>2. Завантажуйте офлайн-карти заздалегідь</h3>
+          <div>
+            <p>Перед вильотом обов'язково збережіть потрібний регіон у Google Maps або Maps.me. Це врятує у високогір'ї Карпат, на віддалених дорогах Ісландії або в країнах поза зоною ЄС, де мобільний роумінг коштує дорого або сигнал зникає.</p>
+          </div>
+
+          <h3>3. Бронюйте житло з можливістю безкоштовного скасування</h3>
+          <div>
+            <p>Плани в дорозі часто змінюються через погоду або затримки транспорту. Гнучке бронювання дозволяє підлаштувати маршрут під себе без фінансових втрат навіть за 24–48 годин до заселення.</p>
+          </div>
+
+          <h3>4. Оформлюйте туристичне страхування з покриттям активного відпочинку</h3>
+          <div>
+            <p>Звичайний базовий поліс часто не покриває травми під час трекінгу в горах чи їзди на велосипеді. Завжди додавайте опцію «Активний туризм» — різниця в ціні становить лише кілька євро, але захищає від великих витрат у клініках ЄС.</p>
+          </div>
+        </div>
+
+        <div class="post-footer">
+          <div class="post-stats">ПРАКТИЧНІ ПОРАДИ</div>
+          <a href="index.html" class="btn">← НА ГОЛОВНУ</a>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    $(function() {
+      $(document).tooltip();
+
+      // 1. Ініціалізація jQuery UI Accordion
+      $("#tips-accordion").accordion({
+        heightStyle: "content",
+        collapsible: true
+      });
+
+      // 2. Ініціалізація jQuery UI Slider
+      $("#budget-slider").slider({
+        range: "min",
+        value: 750,
+        min: 150,
+        max: 2000,
+        step: 50,
+        slide: function(event, ui) {
+          $("#budget-amount").text("€" + ui.value);
+          var hint = "";
+          if (ui.value < 350) {
+            hint = "Рекомендація: Українські Карпати (Чорногора або Свидовець на 3–5 днів).";
+          } else if (ui.value < 950) {
+            hint = "Рекомендація: Португалія (Лісабон + Порту на 6 днів) або вікенд у Відні.";
+          } else if (ui.value < 1400) {
+            hint = "Рекомендація: Велика подорож Європою (Австрійські Альпи + Північна Італія).";
+          } else {
+            hint = "Рекомендація: Повноцінна експедиція Ісландією на орендованому авто (7–10 днів).";
+          }
+          $("#budget-recommendation").text(hint);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

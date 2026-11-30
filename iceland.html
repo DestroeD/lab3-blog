@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Незвідана Ісландія - Світ Навколо</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;700&family=Raleway:wght@700&display=swap" rel="stylesheet">
+  
+  <!-- Підключення jQuery та jQuery UI -->
+  <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+
+  <!-- Підключення плагіна UniteGallery (Слайдер фото та відео) -->
+  <script src="unitegallery/js/unitegallery.min.js"></script>
+  <link rel="stylesheet" href="unitegallery/css/unite-gallery.css">
+  <script src="unitegallery/themes/slider/ug-theme-slider.js"></script>
+  <script src="unitegallery/themes/video/ug-theme-video.js"></script>
+  <link rel="stylesheet" href="unitegallery/themes/video/skin-right-thumb.css">
+</head>
+<body>
+  <div class="layout layout-single">
+    <!-- Шапка сайту -->
+    <header class="layout-header">
+      <a href="index.html" class="logo-text" title="На головну">СВІТ НАВКОЛО</a>
+      <nav aria-label="Головне меню">
+        <a href="index.html">ГОЛОВНА</a>
+        <a href="destinations.html">НАПРЯМКИ</a>
+        <a href="tips.html">ПОРАДИ</a>
+        <a href="iceland.html">ІСЛАНДІЯ</a>
+        <a href="index.html#about">ПРО АВТОРА</a>
+      </nav>
+      <div class="header-icons">
+        <a href="destinations.html" title="Фотогалерея">📷</a>
+        <a href="tips.html" title="Поради">☰</a>
+      </div>
+    </header>
+
+    <!-- Повна стаття на всю ширину -->
+    <main class="layout-main">
+      <article class="post">
+        <header class="post-header">
+          <div class="post-title">
+            <h2>НЕЗВІДАНА ІСЛАНДІЯ: КРАЇНА ЛЬОДУ ТА ВОГНЮ</h2>
+            <p>ПОВНИЙ ГАЙД ПО ОСТРОВУ ДЛЯ ТИХ, ХТО ПОДОРОЖУЄ НА АВТО</p>
+          </div>
+          <div class="post-meta">
+            <time>ЛИСТОПАД 1, 2026</time>
+            <div class="author">
+              <span class="author-name">ІГОР МАНДР</span>
+              <img src="images/avatar.jpg" alt="Аватар автора" class="avatar">
+            </div>
+          </div>
+        </header>
+
+        <span class="image-featured"><img src="images/banner1.jpg" alt="Пейзажі Ісландії"></span>
+
+        <p>Ісландія — це місце, де природа щодня показує всю свою неймовірну міць. Тут ви можете побачити гейзери, які вистрілюють окропом на десятки метрів у небо, величні водоспади та нескінченні чорні вулканічні пляжі. Оренда автомобіля — це найкращий і часто єдиний зручний спосіб дослідити цей віддалений острів у своєму темпі. Не забудьте запакувати надійний вітрівковий одяг, адже погода тут може кардинально змінитися тричі за одну годину!</p>
+
+        <!-- 1. UniteGallery: Слайдер фотографій -->
+        <h3 class="section-heading">ФОТОСЛАЙДЕР МАРШРУТУ</h3>
+        <div class="gallery-wrapper">
+          <div id="gallery-slider" style="display:none;">
+            <img alt="Південне узбережжя Ісландії" src="images/banner1.jpg" data-image="images/banner1.jpg" data-description="Чорні базальтові скелі та водоспади уздовж Кільцевої дороги">
+            <img alt="Атлантичне узбережжя Європи" src="images/banner2.jpg" data-image="images/banner2.jpg" data-description="Захід сонця над океаном під час автомобільної подорожі">
+            <img alt="Гірські стежки" src="images/sidebar1.jpg" data-image="images/sidebar1.jpg" data-description="Ранковий туман у горах перед виходом на маршрут">
+            <img alt="Європейська архітектура" src="images/sidebar2.jpg" data-image="images/sidebar2.jpg" data-description="Зупинка у затишному містечку по дорозі до аеропорту">
+          </div>
+        </div>
+
+        <p>Найпопулярніший маршрут серед мандрівників — Кільцева дорога (Route 1), яка огинає весь острів по периметру та має довжину понад 1300 кілометрів. Подорожуючи нею, варто обов'язково зупинитися біля Золотого кільця, побачити водоспади Скоугафосс і Сельяландсфосс, а також прогулятися чорним пляжем Рейнісф'яра біля містечка Вік. На півдні острова на вас чекає льодовикова лагуна Йокульсарлон, де величезні блакитні айсберги повільно дрейфують до океану.</p>
+
+        <!-- 2. UniteGallery: Слайдер відеоматеріалів -->
+        <h3 class="section-heading">ВІДЕООГЛЯД ПОДОРОЖІ</h3>
+        <div class="gallery-wrapper">
+          <div id="gallery-video" style="display:none;">
+            <div data-type="youtube" data-videoid="jNQXAC9IVRw" data-title="Епізод 1: Старт маршруту" data-description="Перші враження від подорожі та підготовка спорядження"></div>
+            <div data-type="youtube" data-videoid="dQw4w9WgXcQ" data-title="Епізод 2: Атмосфера дороги" data-description="Музичний супровід для довгих переїздів Кільцевою дорогою"></div>
+          </div>
+        </div>
+
+        <p>Щодо бюджету, Ісландія вважається однією з найдорожчих країн Європи, проте витрати можна суттєво оптимізувати. Бронюйте житло з власною кухнею та купуйте продукти в мережі супермаркетів Bónus — це дозволить зекономити до 50% коштів на харчуванні. Воду з-під крана тут можна пити сміливо: вона одна з найчистіших у світі, тому достатньо мати із собою багаторазову пляшку.</p>
+
+        <!-- Кнопки поширення у соцмережах -->
+        <div class="share-bar">
+          <span>ПОДІЛИТИСЯ СТАТТЕЮ:</span>
+          <div class="social-buttons">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="social-btn fb" title="Поділитися у Facebook">Facebook</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" class="social-btn tw" title="Твітнути">Twitter</a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="social-btn ig" title="Відкрити в Instagram">Instagram</a>
+            <a href="https://www.pinterest.com" target="_blank" rel="noopener" class="social-btn pi" title="Зберегти в Pinterest">Pinterest</a>
+          </div>
+        </div>
+
+        <div class="post-footer">
+          <div class="post-stats">ПОДОРОЖІ &nbsp;|&nbsp; ❤️ 124 &nbsp;|&nbsp; 💬 18</div>
+          <a href="index.html" class="btn">← ПОВЕРНУТИСЯ НА ГОЛОВНУ</a>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $(document).tooltip();
+
+      // Ініціалізація слайдера фотографій UniteGallery
+      $("#gallery-slider").unitegallery({
+        gallery_theme: "slider",
+        gallery_width: 900,
+        gallery_height: 480,
+        slider_enable_text_panel: true
+      });
+
+      // Ініціалізація слайдера відео UniteGallery
+      $("#gallery-video").unitegallery({
+        gallery_theme: "video",
+        theme_skin: "right-thumb"
+      });
+    });
+  </script>
+</body>
+</html>

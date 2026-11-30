@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Напрямки подорожей - Світ Навколо</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;700&family=Raleway:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Підключення jQuery та jQuery UI -->
+  <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/themes/smoothness/jquery-ui.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+
+  <!-- Підключення плагіна UniteGallery (Фотогалерея зі збільшенням) -->
+  <script src="unitegallery/js/unitegallery.min.js"></script>
+  <link rel="stylesheet" href="unitegallery/css/unite-gallery.css">
+  <script src="unitegallery/themes/tiles/ug-theme-tiles.js"></script>
+</head>
+<body>
+  <div class="layout layout-single">
+    <header class="layout-header">
+      <a href="index.html" class="logo-text">СВІТ НАВКОЛО</a>
+      <nav aria-label="Головне меню">
+        <a href="index.html">ГОЛОВНА</a>
+        <a href="destinations.html">НАПРЯМКИ</a>
+        <a href="tips.html">ПОРАДИ</a>
+        <a href="iceland.html">ІСЛАНДІЯ</a>
+        <a href="index.html#about">ПРО АВТОРА</a>
+      </nav>
+      <div class="header-icons">
+        <a href="destinations.html">📷</a>
+        <a href="tips.html">☰</a>
+      </div>
+    </header>
+
+    <main class="layout-main">
+      <article class="post">
+        <header class="post-header">
+          <div class="post-title">
+            <h2>ТОП НАПРЯМКІВ ДЛЯ ПОДОРОЖЕЙ У 2026 РОЦІ</h2>
+            <p>ОГЛЯД РЕГІОНІВ, ПОРІВНЯННЯ БЮДЖЕТУ ТА ФОТОГАЛЕРЕЯ МАНДРІВ</p>
+          </div>
+          <div class="post-meta">
+            <time>ОНОВЛЕНО: ЛИСТОПАД 2026</time>
+          </div>
+        </header>
+
+        <p>Оберіть вкладку нижче, щоб переглянути зведену таблицю бюджетів або детальний опис кожного туристичного регіону:</p>
+
+        <!-- Елемент jQuery UI: Tabs (Вкладки) -->
+        <div id="destinations-tabs" class="custom-tabs">
+          <ul>
+            <li><a href="#tab-table">Зведена таблиця</a></li>
+            <li><a href="#tab-north">Північна Європа</a></li>
+            <li><a href="#tab-south">Південна Європа</a></li>
+            <li><a href="#tab-carpathians">Українські Карпати</a></li>
+          </ul>
+
+          <div id="tab-table">
+            <table class="travel-table">
+              <thead>
+                <tr>
+                  <th>Країна / Регіон</th>
+                  <th>Найкращий сезон</th>
+                  <th>Тривалість</th>
+                  <th>Орієнтовний бюджет</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ісландія</strong> (Кільцева дорога)</td>
+                  <td>Червень – Вересень</td>
+                  <td>7–10 днів</td>
+                  <td>€1 400 – €1 800</td>
+                </tr>
+                <tr>
+                  <td><strong>Португалія</strong> (Лісабон та Порту)</td>
+                  <td>Квітень – Червень, Вересень</td>
+                  <td>5–7 днів</td>
+                  <td>€650 – €900</td>
+                </tr>
+                <tr>
+                  <td><strong>Українські Карпати</strong> (Чорногора)</td>
+                  <td>Липень – Жовтень</td>
+                  <td>3–5 днів</td>
+                  <td>€150 – €250</td>
+                </tr>
+                <tr>
+                  <td><strong>Австрія</strong> (Відень та Альпи)</td>
+                  <td>Травень – Вересень</td>
+                  <td>4–6 днів</td>
+                  <td>€550 – €800</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="tab-north">
+            <h3>Ісландія та Скандинавія</h3>
+            <p>Північні маршрути ідеально підходять для поціновувачів дикої природи, водоспадів, льодовиків та спокійного трекінгу без натовпів туристів. Найзручніше пересуватися орендованим авто або кемпером, зупиняючись в обладнаних кемпінгах.</p>
+            <p><strong>Що взяти із собою:</strong> мембранну куртку, трекінгові черевики з вологозахистом, термобілизну та сонцезахисні окуляри (улітку сонце світить майже цілодобово).</p>
+          </div>
+
+          <div id="tab-south">
+            <h3>Португалія та Атлантичне узбережжя</h3>
+            <p>Поєднання океанських хвиль, теплої погоди, історичних трамваїв Лісабона та доступних цін на морепродукти. Між містами курсують швидкісні потяги та комфортні автобуси, тому автомобіль тут не обов'язковий.</p>
+            <p><strong>Обов'язково відвідати:</strong> палац Пена у Сінтрі, мис Рока, винний погреб у Порту та скелясті пляжі регіону Алгарве.</p>
+          </div>
+
+          <div id="tab-carpathians">
+            <h3>Чорногірський хребет та Свидовець</h3>
+            <p>Найкращий варіант для бюджетної перезагрузки на 3–5 днів. Сходження на Говерлу, Петрос або прогулянка до високогірного озера Несамовите дарують неймовірні краєвиди восени, коли схили вкриваються золотими барвами.</p>
+            <p><strong>Порада:</strong> стартуйте на маршрут о 7:00 ранку, щоб пройти основний підйом до обідньої зміни погоди.</p>
+          </div>
+        </div>
+
+        <!-- UniteGallery: Фотогалерея з можливістю збільшення (Lightbox) -->
+        <h3 class="section-heading">ФОТОГАЛЕРЕЯ НАПРЯМКІВ (НАТИСНІТЬ ДЛЯ ЗБІЛЬШЕННЯ)</h3>
+        <div class="gallery-wrapper">
+          <div id="gallery-photo" style="display:none;">
+            <img alt="Ісландія: Водоспади та узбережжя" src="images/banner1.jpg" data-image="images/banner1.jpg" data-description="Південне узбережжя Ісландії — Кільцева дорога">
+            <img alt="Португалія: Узбережжя Атлантики" src="images/banner2.jpg" data-image="images/banner2.jpg" data-description="Вечірнє сонце над океаном у Португалії">
+            <img alt="Осінні Карпати" src="images/sidebar1.jpg" data-image="images/sidebar1.jpg" data-description="Ранковий маршрут Чорногірським хребтом">
+            <img alt="Відень: Вікенд у Європі" src="images/sidebar2.jpg" data-image="images/sidebar2.jpg" data-description="Історичний центр Відня у сонячний день">
+          </div>
+        </div>
+
+        <div class="post-footer">
+          <div class="post-stats">ГІД ПО КРАЇНАХ</div>
+          <a href="index.html" class="btn">← НА ГОЛОВНУ</a>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $(document).tooltip();
+
+      // Ініціалізація вкладок jQuery UI Tabs
+      $("#destinations-tabs").tabs();
+
+      // Ініціалізація фотогалереї зі збільшенням UniteGallery
+      $("#gallery-photo").unitegallery({
+        gallery_theme: "tiles",
+        tiles_type: "justified",
+        tile_enable_textpanel: true,
+        tile_textpanel_title_text_align: "center"
+      });
+    });
+  </script>
+</body>
+</html>
